@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Metanoia — Livros para transformar sua mente</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Arial', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #f5e6b3;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 30px 20px 40px;
+      position: relative;
+    }
+
+    .bg-circle {
+      position: fixed;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .circle1 {
+      width: 500px;
+      height: 500px;
+      top: -200px;
+      left: -150px;
+    }
+    .circle2 {
+      width: 600px;
+      height: 600px;
+      bottom: -250px;
+      right: -200px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #8b6a2b;
+      padding: 4px;
+      background: #000;
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .logo:hover {
+      transform: scale(1.02);
+    }
+    .title {
+      margin-top: 30px;
+      font-size: clamp(40px, 7vw, 86px);
+      letter-spacing: 0.2em;
+      font-weight: 300;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #f5e2a1, #d4af37, #b37b2e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      margin-top: 20px;
+      color: #d8c58b;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 180px));
+      justify-content: center;
+      gap: 32px 24px;
+      margin: 0 auto 50px;
+    }
+
+    .book-card {
+      width: 100%;
+      max-width: 180px;
+      background: transparent;
+      border: none;
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .book-card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #111;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      display: block;
+      transition: box-shadow 0.2s;
+    }
+    .book-card:hover img {
+      box-shadow: 0 16px 28px rgba(212, 175, 55, 0.2);
+    }
+
+    .book-content {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .book-title {
+      color: #e2c46c;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.2px;
+    }
+    .book-description {
+      color: #c9bb8a;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      opacity: 0.9;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 48px;
+    }
+    .book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: #d4af37;
+      color: #050505;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .book-btn:hover {
+      background: #f3cf5a;
+      transform: scale(0.97);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* rodapé e mensagem de transformação */
+    .footer-message {
+      text-align: center;
+      padding: 50px 20px 30px;
+      margin-top: 20px;
+    }
+    .footer-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #d4af37;
+      padding: 2px;
+      background: #000;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+    .footer-message h3 {
+      color: #d4af37;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+    .footer-message p {
+      color: #c9bb8a;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.7rem;
+      color: #8b7a4a;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 16px 30px;
+      }
+      .books {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 160px));
+        gap: 24px 16px;
+      }
+      .book-title {
+        font-size: 0.9rem;
+      }
+      .book-description {
+        font-size: 0.7rem;
+        -webkit-line-clamp: 2;
+        min-height: 38px;
+      }
+      .logo {
+        width: 110px;
+        height: 110px;
+      }
+      .title {
+        letter-spacing: 0.12em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .books {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .book-card {
+        max-width: 100%;
+      }
+      .book-btn {
+        font-size: 0.7rem;
+        padding: 6px 8px;
+      }
+      .footer-message p {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
+
+<div class="container">
+  <div class="header">
+    <img class="logo" src="https://i.postimg.cc/6pXZD49X/metanoia-instagram-1080x1080.png" alt="Metanoia Logo">
+    <h1 class="title">METANOIA</h1>
+    <p class="subtitle">
+      Não é conteúdo pra te agradar.<br>
+      É pra te fazer pensar.
+    </p>
+  </div>
+
+  <div class="books" id="books"></div>
+
+  <div class="footer-message">
+    <img class="footer-logo" src="https://i.postimg.cc/6pXZD49X/metanoia-instagram-1080x1080.png" alt="Metanoia">
+    <h3>📚 TRANSFORME SUA MENTE</h3>
+    <p>
+      Cada livro é uma semente. Plante ideias novas, regue com disciplina e colha uma nova versão de si mesmo.<br>
+      A metamorfose começa dentro de você. Leia, reflita, mude.
+    </p>
+  </div>
+
+  <div class="footer">
+    <p>como participante do programa de associados da amazon, sou remunerado por compras qualificadas efetuadas.</p>
+    <p>metanoia © 2026 — liberte-se do óbvio</p>
+  </div>
+</div>
+
+<script>
+  // ============ DADOS DOS 15 LIVROS COM LINKS ATUALIZADOS ============
+  const booksData = [
+    {
+      title: "Mais Esperto que o Diabo",
+      description: "napoleon hill revela uma entrevista exclusiva com o 'diabo' e mostra como o medo e a procrastinação nos impedem de alcançar o sucesso. um clássico para quem quer assumir o controle da própria mente.",
+      link: "https://amzn.to/4u8PVm8",
+      image: "https://m.media-amazon.com/images/I/819ERrDHRcL._SY466_.jpg"
+    },
+    {
+      title: "Bitcoin Red Pill",
+      description: "uma reflexão sobre totalitarismo financeiro, cultural e político. o livro propõe o renascimento individual através da liberdade proporcionada pelo bitcoin.",
+      link: "https://amzn.to/4f1PyW7",
+      image: "https://m.media-amazon.com/images/I/61287ouYT1L._SY466_.jpg"
+    },
+    {
+      title: "A Sutil Arte de Ligar o F*da-Se",
+      description: "mark manson ensina que a chave para uma vida melhor não é ignorar os problemas, mas escolher aquilo que realmente importa e ligar o foda-se para o resto.",
+      link: "https://amzn.to/42sdlqH",
+      image: "https://m.media-amazon.com/images/I/51KP4VQOF1L._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "Em Busca De Sentido",
+      description: "viktor frankl, sobrevivente do holocausto, mostra que encontrar significado para o sofrimento é a maior força motivadora do ser humano. leitura essencial.",
+      link: "https://amzn.to/4d5SzmL",
+      image: "https://m.media-amazon.com/images/I/416tl2ttk0L._SX342_SY445_ML2_.jpg"
+    },
+    {
+      title: "O sucesso não ocorre por acaso",
+      description: "dr lair ribeiro revela os hábitos e princípios mentais que levam pessoas comuns a alcançarem resultados extraordinários. sucesso é uma ciência.",
+      link: "https://amzn.to/4nmHxgh",
+      image: "https://m.media-amazon.com/images/I/51stqGOobAL._SY445_SX342_QL70_ML2_.jpg"
+    },
+    {
+      title: "Quem pensa enriquece",
+      description: "napoleon hill apresenta os 13 princípios do sucesso baseado em anos de pesquisa com grandes milionários. o poder do pensamento aplicado à riqueza.",
+      link: "https://amzn.to/4nqvn6g",
+      image: "https://m.media-amazon.com/images/I/41ro37po+CL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "Poder e manipulação",
+      description: "jacob petry explora as dinâmicas de influência e como se proteger de manipulações no ambiente profissional e pessoal. conhecimento é defesa.",
+      link: "https://amzn.to/3QWGKH1",
+      image: "https://m.media-amazon.com/images/I/41GnAlGKIlL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "A coragem de não agradar",
+      description: "fumitake koga aplica a psicologia de adler para libertar você da necessidade de aprovação externa. seja feliz sem depender dos outros.",
+      link: "https://amzn.to/4wrmA8b",
+      image: "https://m.media-amazon.com/images/I/51TgheB19FL._SY466_.jpg"
+    },
+    {
+      title: "1984",
+      description: "george orwell criou um dos maiores alertas sobre vigilância em massa, controle estatal e perda da verdade. leitura obrigatória para quem pensa.",
+      link: "https://amzn.to/3PgHE0s",
+      image: "https://m.media-amazon.com/images/I/51VXYaKO-sL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "Hábitos Atômicos",
+      description: "james clear mostra como pequenas mudanças diárias, de apenas 1%, geram resultados extraordinários ao longo do tempo. o sistema para criar bons hábitos.",
+      link: "https://amzn.to/3QWqCVY",
+      image: "https://m.media-amazon.com/images/I/81eT2pjx4jL._SY425_.jpg"
+    },
+    {
+      title: "O Poder do Agora",
+      description: "eckhart tolle ensina a se libertar da ansiedade e do arrependimento vivendo no momento presente. um guia para a paz interior.",
+      link: "https://amzn.to/4eJcLvT",
+      image: "https://m.media-amazon.com/images/I/41P6+EzjzsL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "Inteligência do Carisma",
+      description: "heni ozi cukier revela as técnicas de comunicação e linguagem corporal que tornam algumas pessoas naturalmente carismáticas e influentes.",
+      link: "https://amzn.to/4ty0AG3",
+      image: "https://m.media-amazon.com/images/I/81e6Z1mRvnL._SY466_.jpg"
+    },
+    {
+      title: "Rápido e devagar",
+      description: "daniel kahneman, prêmio nobel, explica como nossa mente usa dois sistemas de pensamento: um rápido e intuitivo, outro lento e racional.",
+      link: "https://amzn.to/4ttY3fW",
+      image: "https://m.media-amazon.com/images/I/31UDNUTPfJL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "7+1 passos para conquistar tudo o que mais sonhou",
+      description: "luiz hota apresenta um método prático com 8 passos para transformar sonhos em realidade através do planejamento e ação consistente.",
+      link: "https://amzn.to/4wmZNdC",
+      image: "https://m.media-amazon.com/images/I/51MJfJkcigL._SY445_SX342_ML2_.jpg"
+    },
+    {
+      title: "Atitude mental positiva",
+      description: "napoleon hill ensina que a atitude mental é o fator mais importante para o sucesso. reprograme sua mente para atrair prosperidade e realização.",
+      link: "https://amzn.to/4nppy97",
+      image: "https://m.media-amazon.com/images/I/41W4Zv5fYnL._SY445_SX342_ML2_.jpg"
+    }
+  ];
+
+  function renderBooks() {
+    const container = document.getElementById('books');
+    if (!container) return;
+
+    let html = '';
+    for (let book of booksData) {
+      html += `
+        <div class="book-card">
+          <img src="${book.image}" alt="${book.title}" loading="lazy" onerror="this.src='https://placehold.co/400x600/2c2418/d4af37?text=Metanoia'">
+          <div class="book-content">
+            <div class="book-title">${book.title}</div>
+            <p class="book-description">${book.description}</p>
+            <a class="book-btn" href="${book.link}" target="_blank" rel="noopener noreferrer">🔗 ver livro</a>
+          </div>
+        </div>
+      `;
+    }
+    container.innerHTML = html;
+  }
+
+  renderBooks();
+</script>
+</body>
+</html>
